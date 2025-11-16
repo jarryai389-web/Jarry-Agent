@@ -1,0 +1,25 @@
+{
+  "user_profile": {
+    "name": null,
+    "age": null,
+    "preferred_name": null,
+    "timezone": null,
+    "developer_level": null,
+    "preferred_editor": null
+  },
+  "preferences": {
+    "likes": "coding",
+    "dislikes": [],
+    "favorite_tools": [],
+    "learning_style": null
+  },
+  "inside_jokes": [
+    "the null pointer joke"
+  ],
+  "projects": [],
+  "mistakes_history": [],
+  "conversation_memory": {
+    "recent_topics": [],
+    "last_10_utterances": []
+  }
+}

@@ -1,0 +1,295 @@
+/* JARRY Chat Interface Styles */
+/* Modern Neon + Glass Design */
+
+:root {
+  --bg-primary: #0B0E13;
+  --glass-bg: rgba(255, 255, 255, 0.04);
+  --glass-border: rgba(255, 255, 255, 0.15);
+  --glass-blur: blur(22px);
+  --neon-red: #FF4343;
+  --neon-purple: #9B5EFF;
+  --neon-cyan: #2EE2FF;
+  --text-primary: #FFFFFF;
+  --text-secondary: rgba(255, 255, 255, 0.7);
+  --radius-md: 14px;
+  --radius-lg: 18px;
+  --shadow-soft: 0px 4px 12px rgba(0,0,0,0.25);
+  --shadow-neon: 0px 0px 18px rgba(255, 67, 67, 0.55);
+}
+
+/* App Container */
+.app {
+  min-height: 100vh;
+  background: var(--bg-primary);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  overflow: hidden;
+}
+
+/* Chat Screen */
+.chat-screen {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background: var(--bg-primary);
+}
+
+/* Connection Banner */
+.connection-banner {
+  background: linear-gradient(90deg, var(--neon-red), var(--neon-purple));
+  color: white;
+  padding: 8px 16px;
+  text-align: center;
+  font-weight: 600;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+/* Chat Container */
+.chat-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  max-width: 800px;
+  margin: 0 auto;
+  width: 100%;
+  padding: 20px;
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft);
+}
+
+/* Messages Container */
+.messages-container {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  scroll-behavior: smooth;
+}
+
+/* Custom Scrollbar */
+.messages-container::-webkit-scrollbar {
+  width: 6px;
+}
+
+.messages-container::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.messages-container::-webkit-scrollbar-thumb {
+  background: var(--neon-purple);
+  border-radius: 3px;
+}
+
+.messages-container::-webkit-scrollbar-thumb:hover {
+  background: var(--neon-cyan);
+}
+
+/* Message Bubble */
+.message-bubble {
+  display: flex;
+  margin-bottom: 8px;
+  animation: fadeIn 0.3s ease-in;
+}
+
+.message-bubble.user {
+  justify-content: flex-end;
+}
+
+.message-bubble.jarry {
+  justify-content: flex-start;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.bubble-content {
+  max-width: 70%;
+  padding: 12px 16px;
+  border-radius: var(--radius-md);
+  position: relative;
+  backdrop-filter: blur(10px);
+  transition: all 0.2s ease;
+}
+
+.bubble-content:hover {
+  transform: scale(1.02);
+}
+
+.message-bubble.user .bubble-content {
+  background: linear-gradient(145deg, rgba(46, 226, 255, 0.2), rgba(46, 226, 255, 0.1));
+  border: 1px solid var(--neon-cyan);
+  box-shadow: 0px 0px 12px rgba(46, 226, 255, 0.3);
+  border-bottom-right-radius: 4px;
+}
+
+.message-bubble.jarry .bubble-content {
+  background: linear-gradient(145deg, rgba(155, 94, 255, 0.2), rgba(155, 94, 255, 0.1));
+  border: 1px solid var(--neon-purple);
+  box-shadow: 0px 0px 12px rgba(155, 94, 255, 0.3);
+  border-bottom-left-radius: 4px;
+}
+
+.message-text {
+  color: var(--text-primary);
+  font-size: 15px;
+  line-height: 1.4;
+  word-wrap: break-word;
+}
+
+.message-time {
+  font-size: 11px;
+  color: var(--text-secondary);
+  margin-top: 4px;
+  opacity: 0.8;
+}
+
+/* Typing Indicator */
+.typing-indicator {
+  display: flex;
+  justify-content: flex-start;
+  margin-bottom: 8px;
+}
+
+.typing-bubble {
+  background: linear-gradient(145deg, rgba(155, 94, 255, 0.2), rgba(155, 94, 255, 0.1));
+  border: 1px solid var(--neon-purple);
+  border-radius: var(--radius-md);
+  padding: 12px 16px;
+  backdrop-filter: blur(10px);
+  box-shadow: 0px 0px 12px rgba(155, 94, 255, 0.3);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.typing-dots {
+  display: flex;
+  gap: 4px;
+}
+
+.typing-dots span {
+  width: 6px;
+  height: 6px;
+  background: var(--neon-purple);
+  border-radius: 50%;
+  animation: typing 1.4s infinite ease-in-out;
+}
+
+.typing-dots span:nth-child(1) { animation-delay: -0.32s; }
+.typing-dots span:nth-child(2) { animation-delay: -0.16s; }
+
+@keyframes typing {
+  0%, 80%, 100% { opacity: 0.3; transform: scale(0.8); }
+  40% { opacity: 1; transform: scale(1); }
+}
+
+.typing-text {
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-style: italic;
+}
+
+/* Chat Input */
+.chat-input-container {
+  padding: 20px;
+  border-top: 1px solid var(--glass-border);
+}
+
+.input-wrapper {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  padding: 12px 16px;
+  box-shadow: var(--shadow-soft);
+}
+
+.message-input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--text-primary);
+  font-size: 16px;
+  font-family: inherit;
+}
+
+.message-input::placeholder {
+  color: var(--text-secondary);
+}
+
+.message-input:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.send-button {
+  background: linear-gradient(135deg, var(--neon-red), var(--neon-purple));
+  border: none;
+  border-radius: var(--radius-md);
+  width: 40px;
+  height: 40px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  transition: all 0.2s ease;
+  box-shadow: 0px 4px 12px rgba(255, 67, 67, 0.3);
+}
+
+.send-button:hover:not(:disabled) {
+  transform: scale(1.05);
+  box-shadow: 0px 6px 20px rgba(255, 67, 67, 0.5);
+}
+
+.send-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .chat-container {
+    margin: 0;
+    border-radius: 0;
+    height: 100vh;
+  }
+
+  .messages-container {
+    padding: 16px;
+  }
+
+  .chat-input-container {
+    padding: 16px;
+  }
+
+  .bubble-content {
+    max-width: 85%;
+  }
+}
+
+/* Neon Glow Effects */
+@keyframes neonGlow {
+  0%, 100% { box-shadow: 0px 0px 5px rgba(255, 67, 67, 0.5); }
+  50% { box-shadow: 0px 0px 20px rgba(255, 67, 67, 0.8), 0px 0px 30px rgba(255, 67, 67, 0.6); }
+}
+
+.neon-glow {
+  animation: neonGlow 2s infinite;
+}

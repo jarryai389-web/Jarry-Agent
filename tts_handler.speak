@@ -1,0 +1,11 @@
+from tts_handler import speak, init_tts, shutdown_tts
+
+# at top of module (once)
+init_tts()
+
+# after printing the response:
+print(f"JARRY: {response}")
+try:
+    speak(str(response), non_blocking=True)
+except Exception as e:
+    print("TTS speak error:", e)

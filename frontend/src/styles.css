@@ -1,0 +1,129 @@
+/* Global Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #0d0f14;
+  color: #f8f9fc;
+  font-family: "Inter", sans-serif;
+  overflow: hidden;
+}
+
+/* Smooth Scroll */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-thumb {
+  background: #4f46e5;
+  border-radius: 10px;
+}
+
+/* Gradient Header Bar */
+.header-gradient {
+  background: linear-gradient(135deg, #4f46e5, #9333ea, #06b6d4);
+  padding: 18px;
+  font-size: 22px;
+  font-weight: 600;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  color: white;
+  letter-spacing: 1px;
+}
+
+/* Glass Chat Container */
+.chat-container {
+  display: flex;
+  flex-direction: column;
+  height: calc(100vh - 65px);
+  background: rgba(255,255,255,0.04);
+  backdrop-filter: blur(12px);
+  border-radius: 18px;
+  margin: 12px;
+  padding: 14px;
+  border: 1px solid rgba(255,255,255,0.15);
+}
+
+/* Message List */
+.messages {
+  flex: 1;
+  overflow-y: auto;
+  padding-right: 10px;
+}
+
+/* Input Bar */
+.input-bar {
+  margin-top: 12px;
+  padding: 12px;
+  display: flex;
+  background: rgba(255,255,255,0.05);
+  border-radius: 16px;
+  border: 1px solid rgba(255,255,255,0.1);
+  backdrop-filter: blur(10px);
+}
+
+.input-field {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: white;
+  font-size: 16px;
+}
+
+.send-btn {
+  padding: 10px 18px;
+  border-radius: 14px;
+  font-size: 15px;
+  cursor: pointer;
+  border: none;
+  background: linear-gradient(135deg, #4f46e5, #9333ea);
+  color: white;
+  transition: 0.3s ease;
+}
+
+.send-btn:hover {
+  opacity: 0.85;
+}
+
+/* Message Bubbles */
+.msg {
+  max-width: 75%;
+  padding: 12px 16px;
+  margin: 6px 0;
+  font-size: 15px;
+  border-radius: 14px;
+  line-height: 1.5;
+}
+
+.msg.user {
+  background: linear-gradient(135deg, #06b6d4, #3b82f6);
+  align-self: flex-end;
+}
+
+.msg.ai {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.12);
+  backdrop-filter: blur(10px);
+  align-self: flex-start;
+}
+
+:root {
+  --bg: #0B0E13;
+  --surface: rgba(255,255,255,0.04);
+  --surface-light: rgba(255,255,255,0.07);
+
+  --text: #ffffff;
+  --text-2: rgba(255,255,255,0.7);
+  --text-3: rgba(255,255,255,0.4);
+
+  --accent: #FF4343;
+  --accent2: #9B5EFF;
+  --highlight: #2EE2FF;
+
+  --glass-heavy: rgba(255,255,255,0.12);
+  --glass-medium: rgba(255,255,255,0.08);
+  --glass-light: rgba(255,255,255,0.05);
+  --glass-blur: blur(22px);
+}

@@ -1,0 +1,7 @@
+google-generativeai
+pyttsx3
+speechrecognition
+pynput
+keyboard
+pyautogui
+python-dotenv

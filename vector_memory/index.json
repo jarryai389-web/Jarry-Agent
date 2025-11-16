@@ -1,0 +1,12 @@
+{
+  "items": [
+    {
+      "id": "1",
+      "text": "JARRY loves helping the user learn coding and roasting safely.",
+      "meta": {
+        "tag": "description"
+      },
+      "embedding": null
+    }
+  ]
+}
